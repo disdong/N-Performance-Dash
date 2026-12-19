@@ -1,4 +1,4 @@
-# N Performance Dash
+# N Performance Dash For KIA K7 Premiere
 
 [English](#english) · [한국어판 다운로드](https://github.com/L3V3L-Z3R0/N-Performance-Dash/releases/tag/v1.0.36) · [Download in English](https://github.com/L3V3L-Z3R0/N-Performance-Dash/releases/tag/v1.0.36-en)
 
