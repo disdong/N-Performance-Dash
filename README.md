@@ -87,4 +87,83 @@ adb install -r app/N-Performance-Dash.apk
 
 ## English
 
-(IN WORKING)
+[Download (Korean and English builds)](https://github.com/disdong/N-Performance-Dash/releases/tag/Releases)
+
+**The original app is by [L3V3L-Z3R0](https://github.com/L3V3L-Z3R0) on GitHub. This is a port for the Kia K7 Premier (K7PE) 2020, 3.0 GDI.**
+**It works only on the K7 Premier (K7PE) 2020, 3.0 GDI.**
+
+I made it for the Korean Gen5W navigation system in my own 2020 K7 Premier 3.0 GDI (sold outside Korea as the Kia Cadenza).
+
+The app turns the factory navigation screen into a second instrument cluster. You can see which gear is engaged even when the shifter is in D, and compare coolant, engine oil and transmission oil temperatures at a glance. When you switch the car to SPORT mode, this screen opens automatically.
+
+**The original N Active Sound Studio (N ASS) panel has been removed and replaced with an intake air temperature monitor.**
+
+[Installation](#installation) · [Themes](#themes) · [Using it on another car](#using-it-on-another-car)
+
+### Installation
+
+Even on the same model, the app may not be able to read vehicle data if the head unit or firmware is different. Check the specs below before installing. The English build is also for the Korean-market car.
+
+Requirement: NEMESIS 1.17.4 (required)
+
+| Item | As of build 1.0.43 |
+| --- | --- |
+| Car | 2020 K7 Premier 3.0 GDI, 8-speed automatic |
+| Factory navigation | Korean Gen5W, part number `96560G8JA0` |
+| Software | ` YGPE.KOR.S5W_M.V039.001.260902` |
+
+Download the KO (Korean) or EN (English) file from **Assets** on the release page.
+
+- **To install with NEMESIS Manager**, unzip the ZIP file and copy its contents as they are to the top level (root) of a USB drive. When you plug the USB drive into the car, it asks whether to install the package.
+- **To install with ADB**, unzip the ZIP and run the command below in the unzipped folder.
+
+```sh
+adb install -r app/N-Performance-Dash.apk
+```
+
+Open **N Performance Dash** from the app list. Public builds can be installed over each other in either language and keep their settings. Earlier private development builds have a different signature and cannot be installed over.
+
+### What the screen shows
+
+- **Gear** shows D1–D8 in ECO and COMFORT and S1–S8 in SPORT once the actual gear is reported. In manual mode it shows only the number. If you only see D, a valid gear value has not arrived yet.
+- The lights under **RPM** come on one by one as engine speed rises. They change color from 4,500 rpm, turn red at 6,000 rpm, and SHIFT flashes from 6,200 rpm.
+- **Temperatures and voltage** cover outside air, transmission oil, coolant, engine oil, battery voltage, battery charging current and intake air temperature. Treat the two oil temperatures as a guide only, because their units and accuracy still need checking.
+- **THROTTLE** is how far the accelerator pedal is pressed. **BRAKE** is pressure in bar; the value at which the bar fills up can be changed in Settings. The default is 164 bar. At 1 bar or more, the brake lights on the on-screen car come on.
+- The **G meter** shows longitudinal and lateral acceleration. On the right, a guide bends with the steering direction, and the pressure of all four tires (psi) is shown. The steering guide, G values and brake pressure are for reference only.
+
+**Auto-open in SPORT mode** is on by default. When you switch the car to SPORT, the dashboard opens automatically. If you want to keep the navigation screen in view, turn it off in Settings at the top right.
+
+### Themes
+
+Pick one in **Settings → Theme** and it stays applied the next time you open the app. Besides N Carbon at the top, there are four more.
+**The car name in these screenshots (IG Grandeur) is from before the port. I didn't know how to capture new ones, so I used these; on the car it actually shows K7 Premier 3.0 GDI.**
+
+#### N Original
+
+A dark blue-grey background with ice blue, and an RPM gauge that runs in a half circle.
+
+![N Original](docs/themes/original-en.png)
+
+#### Arctic White
+
+The only light theme of the five. White panels with dark numbers and blue gauges.
+
+![Arctic White](docs/themes/arctic-en.png)
+
+#### Pure Black
+
+Good for night driving when a bright screen is too much. The background is black and the numbers and gauges are white.
+
+![Pure Black](docs/themes/pure-black-en.png)
+
+#### N Black Ice
+
+The same black background as Pure Black, with performance blue. The RPM gauge fills one segment at a time, like N Carbon.
+
+![N Black Ice](docs/themes/black-ice-en.png)
+
+### Using it on another car
+
+If you want to try it on another model, please fork this repository and carry it on from there. How the app reads vehicle signals and how to build it are covered in the [development guide](docs/build.md) (Korean).
+
+This app is L3V3L-Z3R0's project; I only ported it to my car.
