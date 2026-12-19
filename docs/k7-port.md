@@ -9,7 +9,7 @@
 
 | 보이는 곳 | 파일 | 고칠 줄 | 바꿔도 되나 |
 |---|---|---|---|
-| NEMESIS 패키지 스토어의 이름·설명·버전 | `packaging/nemesis/ko.data`, `packaging/nemesis/en.data` | `name=`, `short-desc=`, `detailed-desc=`, `package-version=` | 자유롭게 바꿔도 됨 |
+| NEMESIS 패키지 스토어의 이름·설명·버전 | `packaging/nemesis/ko.data`, `packaging/nemesis/en.data` | `name=`, `short-desc=`, `detailed-desc=`, `package-version=` | 바꿔도 되지만 글자 수 제한 있음 (아래 참고) |
 | 런처(앱 목록)에 보이는 앱 이름 | `app/AndroidManifest.xml` | `android:label="N 퍼포먼스 대시"` | 바꿔도 됨. 영어판 이름은 `english/strings.json`에 번역을 같이 넣어야 함 |
 | 앱 버전 (설정 화면 등) | `app/AndroidManifest.xml` | `android:versionCode`, `android:versionName` | 다시 빌드할 때마다 `versionCode`를 1씩 올려야 덮어쓰기 설치가 됨 |
 | 화면 상단 차종명 | `app/assets/theme-backgrounds/*.png` 등 테마 이미지 20장 | 글자가 이미지 안에 그려져 있음 | 이미지를 다시 그려야 해서 직접 고치기는 어려움 |
@@ -30,8 +30,21 @@
 테마, 브레이크 기준값 같은 설정은 새 앱에서 다시 정해야 합니다.
 
 NEMESIS 패키지 ID(`.data` 파일의 `id=`)는 원작과 같은 `n.performance.dash`로 둡니다.
-1.0.40~1.0.41에서 `k7pe.performance.dash`로 바꿨더니 패키지 스토어에 이름과 Package ID가 빈칸으로 뜨고 설치가 "Operation failed"로 실패했습니다.
-ID에 숫자가 들어가거나 처음 보는 ID면 NEMESIS가 패키지 정보를 못 읽는 것으로 보입니다. 이 값은 패키지 스토어 안에서만 쓰는 이름이라 앱 동작과는 관계없습니다.
+이 값은 패키지 스토어 안에서만 쓰는 이름이라 앱 동작과는 관계없습니다.
+
+## NEMESIS.data 글자 수 제한
+
+NEMESIS는 아래 제한을 넘는 패키지를 거부합니다. 거부되면 패키지 스토어에 이름과 Package ID가 빈칸으로 뜨고, 설치하면 "Operation failed"가 나옵니다.
+1.0.40~1.0.42가 이 증상이었고, 원인은 `detailed-desc`가 369자였던 것입니다.
+
+| 항목 | 제한 |
+|---|---|
+| `short-desc` | 64자 이하 (따옴표 제외) |
+| `detailed-desc` | 256자 이하 (따옴표 제외) |
+| `id` | 영문, 숫자, `.` `_` `-`만, 64자 이하 |
+| `package-version` | 숫자와 점만 (예: `1.0.43`) |
+
+`packaging/make_nemesis.py`가 패키지를 만들기 전에 이 제한을 검사하고, 넘으면 어떤 항목이 몇 자인지 알려주고 멈춥니다.
 
 ## 바꾸지 말아야 할 것
 
