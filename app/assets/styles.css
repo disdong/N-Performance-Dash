@@ -13,7 +13,7 @@
 
 .headerVoltageBox{fill:#132631;stroke:#304d5c;stroke-width:1}.headerBatteryIcon{fill:none;stroke:#8ba6b7;stroke-width:1.5}.headerBatteryBolt{fill:#a5d9ed;stroke:none}.headerVoltage{fill:#eaf3f8;font-size:22px;font-weight:500}.headerVoltageUnit{fill:#8ba6b7;font-size:18px}
 
-.useRpm{font-size:78px}.useArc{stroke-width:12}.useGear{font-size:120px}.useSpeed{font-size:126px}.useLabel{fill:#95afbf;font-size:20px}.useMuted{fill:#8ba6b7;font-size:18px}.useMini{fill:#8ba6b7;font-size:15px}.useTemperature{font-size:32px}.useIntake{font-size:72px}.useGValue{font-size:34px}.usePedal{font-size:42px}.useUnit{fill:#8ba6b7;font-size:21px}.useSteering{font-size:36px}.useBrake{font-size:36px}.usePressure{font-size:35px}.useWheel{fill:none;stroke:#a5d9ed;stroke-width:4;stroke-linecap:round}.useReference{fill:#a5d9ed;font-size:15px;pointer-events:none}
+.useRpm{font-size:78px}.useArc{stroke-width:12}.useGear{font-size:120px}.useSpeed{font-size:126px}.useLabel{fill:#95afbf;font-size:20px}.useMuted{fill:#8ba6b7;font-size:18px}.useMini{fill:#8ba6b7;font-size:15px}.useTemperature{font-size:37px}.useIntake{font-size:72px}.useGValue{font-size:34px}.usePedal{font-size:42px}.useUnit{fill:#8ba6b7;font-size:21px}.useSteering{font-size:36px}.useBrake{font-size:36px}.usePressure{font-size:35px}.useWheel{fill:none;stroke:#a5d9ed;stroke-width:4;stroke-linecap:round}.useReference{fill:#a5d9ed;font-size:15px;pointer-events:none}
 
 .compactGValue{font-size:30px}.guideSteering{font-size:28px}.guideBand{fill:#a5d9ed;fill-opacity:.07;stroke:none}.guideRail{fill:none;stroke:#a5d9ed;stroke-width:3;stroke-linecap:round}.guideCross{fill:none;stroke:#719bae;stroke-width:1.5;stroke-dasharray:4 4}.useGVector{stroke:#96d1e8;stroke-width:2;stroke-linecap:round}
 
@@ -21,7 +21,7 @@
 
 .pageDots{pointer-events:none}.pageDot{fill:#3f5967}.pageDotCurrent{fill:#a5d9ed}
 
-.useSteeringMode{font-size:28px}
+.useSteeringMode{font-size:32px}
 
 .reading.useSteeringMode.muted{fill:#8ba6b7}
 

@@ -10,6 +10,6 @@ with tempfile.TemporaryDirectory() as classes:
     subprocess.run(["javac", "-encoding", "UTF-8", "-sourcepath", SOURCE,
                     "-d", classes, *tests], check=True)
     for test in tests:
-        subprocess.run(["java", "-cp", classes, "com.grandeur5w.performance." + test.stem],
+        subprocess.run(["java", "-cp", classes, "com.k7pe.performance." + test.stem],
                        check=True)
 subprocess.run(["node", HERE / "check_dashboard_controls.cjs"], check=True)

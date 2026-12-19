@@ -41,15 +41,15 @@ function click(id) {
 assert.equal(click("menuButton"), "nperf://settings");
 assert.equal(window.NSound, undefined);
 
-const live = window.GrandeurLive;
+const live = window.K7PELive;
 const intake = () => nodes.get("useIntake").textContent;
 assert.equal(intake(), "—");
 
-// v13 packet: 41 data fields (index 40 = intake), 16 leases (index 15 = intake).
-function packet(epoch, intakeValue, intakeLease, leaseCount = 16) {
-  const d = new Array(41).fill(null);
+// v13 packet: 42 data fields (40 = intake, 41 = battery current), 16 leases (15 = intake).
+function packet(epoch, intakeValue, intakeLease, leaseCount = 16, current = null) {
+  const d = new Array(42).fill(null);
   d[0] = 42; d[1] = 900; d[7] = "P"; d[8] = "자동"; d[13] = 0; d[37] = true; d[38] = "COMFORT"; d[39] = true;
-  d[40] = intakeValue;
+  d[6] = 14.4; d[40] = intakeValue; d[41] = current;
   const l = new Array(leaseCount).fill(1200);
   l[14] = 1800;
   if (leaseCount > 15) l[15] = intakeLease;
@@ -68,6 +68,17 @@ assert.equal(nodes.get("useSpeed").textContent, "42");
 // Out-of-range candidate is not shown.
 assert.equal(live.render(packet(1, 200, 1200)), true);
 assert.equal(intake(), "—");
+// Battery current next to the voltage, sign kept, one decimal.
+const amps = () => nodes.get("batteryCurrent").textContent;
+assert.equal(live.render(packet(1, 31, 1200, 16, 7.06)), true);
+assert.equal(nodes.get("voltage").textContent, "14.40");
+assert.equal(amps(), "7.1");
+assert.equal(live.render(packet(1, 31, 1200, 16, -3.24)), true);
+assert.equal(amps(), "−3.2");
+assert.equal(live.render(packet(1, 31, 1200, 16, null)), true);
+assert.equal(amps(), "—");
+// COMFORT is shown in capitals like SPORT.
+assert.equal(nodes.get("useSteeringMode").textContent, "COMFORT");
 // Old 15-lease packets are rejected.
 assert.equal(live.render(packet(1, 31, 1200, 15)), false);
 live.clear();

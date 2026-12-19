@@ -1,4 +1,4 @@
-package com.grandeur5w.performance;
+package com.k7pe.performance;
 public class InitialDisplayTest {
  static int n;static void ck(boolean b){n++;if(!b)throw new AssertionError("check"+n);}
  public static void main(String[] a){InitialDisplayMode d=new InitialDisplayMode();ck(d.observe(false,-1));ck(d.observe(true,-1));ck(d.observe(true,-1));ck(!d.observe(true,100));ck(!d.observe(false,-1));ck(!d.observe(true,-1));

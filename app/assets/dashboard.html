@@ -6,7 +6,7 @@
 <title>N 퍼포먼스 대시 · K7</title><link rel="stylesheet" href="styles.css"><link id="themePaletteStyle" rel="stylesheet" href="themes.css">
 </head>
 <body><main>
-<img id="staticBackground" src="theme-backgrounds/original.png" alt="" aria-hidden="true"><svg id="dashboardRoot" viewBox="0 0 1600 600" preserveAspectRatio="none" role="img" aria-label="실차 차속 RPM 기어 외기온 변속기 온도 냉각수온 엔진오일 온도 흡기 온도 배터리 전압 타이어 공기압 가속페달 조향각 실사용 화면" xmlns="http://www.w3.org/2000/svg">
+<img id="staticBackground" src="theme-backgrounds/original.png" alt="" aria-hidden="true"><svg id="dashboardRoot" viewBox="0 0 1600 600" preserveAspectRatio="none" role="img" aria-label="실차 차속 RPM 기어 외기온 변속기 온도 냉각수온 엔진오일 온도 흡기 온도 배터리 전압 충전 전류 타이어 공기압 가속페달 조향각 실사용 화면" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="background"><stop stop-color="#101d27" /><stop offset="1" stop-color="#091016" /></linearGradient>
 <radialGradient id="rearLightSpread" gradientUnits="userSpaceOnUse" cx="90" cy="400" r="140" gradientTransform="translate(0 400) scale(1 .4) translate(0 -400)">
 <stop offset="0" stop-color="#ff263c" stop-opacity=".60" /><stop offset=".32" stop-color="#ff263c" stop-opacity=".30" /><stop offset=".68" stop-color="#ff263c" stop-opacity=".10" /><stop offset="1" stop-color="#ff263c" stop-opacity="0" />
@@ -15,8 +15,8 @@
 <g id="brandMark" visibility="hidden" />
 <rect id="logoBackHit" x="18" y="10" width="114" height="62" rx="6" class="logoBackHit" pointer-events="all" /></g><g id="batteryHeader" aria-label="배터리 전압">
 <g id="batteryAspect" />
-<text x="785" y="51" text-anchor="end" class="headerVoltage" id="voltage">—</text></g>
-<text x="1000" y="51" text-anchor="end" class="small muted" id="driveModeLabel">모드 확인 중</text>
+<text x="785" y="51" text-anchor="end" class="headerVoltage" id="voltage">—</text><text x="862" y="51" text-anchor="middle" class="headerVoltage" id="batteryCurrent">—</text></g>
+<text x="958" y="51" class="small muted" id="driveModeLabel">모드 확인 중</text>
 <g id="menuButton" role="button" tabindex="0" aria-label="설정">
 <rect x="1496" y="16" width="76" height="52" rx="9" class="controlHit" pointer-events="all" /><g id="settingsGearAspect" /></g>
 <defs><clipPath id="pageClip"><rect x="0" y="82" width="1600" height="518" /></clipPath></defs>
@@ -31,7 +31,7 @@
 <g id="useLeds" /><text x="245" y="289" text-anchor="middle" class="shiftHint" id="useShiftHint" />
 <text x="625" y="252" text-anchor="middle" class="gear useGear" id="useGear">—</text>
 <text x="625" y="294" text-anchor="middle" class="mode" id="useGearMode">기어 확인 중</text>
-<text x="975" y="254" text-anchor="middle" class="reading useSpeed" id="useSpeed">—</text><text x="188" y="387" text-anchor="end" class="reading useTemperature" id="useOutside">—</text><text x="414" y="387" text-anchor="end" class="reading useTemperature" id="useTransmission">—</text><text x="640" y="387" text-anchor="end" class="reading useTemperature" id="useCoolant">—</text><text x="866" y="387" text-anchor="end" class="reading useTemperature" id="useEngineOil">—</text><text x="1040" y="387" text-anchor="middle" class="reading useSteeringMode" id="useSteeringMode">—</text>
+<text x="975" y="254" text-anchor="middle" class="reading useSpeed" id="useSpeed">—</text><text x="179" y="396" text-anchor="end" class="reading useTemperature" id="useOutside">—</text><text x="405" y="396" text-anchor="end" class="reading useTemperature" id="useTransmission">—</text><text x="631" y="396" text-anchor="end" class="reading useTemperature" id="useCoolant">—</text><text x="857" y="396" text-anchor="end" class="reading useTemperature" id="useEngineOil">—</text><text x="1040" y="396" text-anchor="middle" class="reading useSteeringMode" id="useSteeringMode">—</text>
 <text x="245" y="515" text-anchor="end" class="reading pedalLive" id="usePedal">—</text><rect id="usePedalBar" x="48" y="552" width="0" height="10" rx="5" class="inputBar" />
 <text x="535" y="515" text-anchor="end" class="reading brakeLive" id="useBrakeBar">—</text><rect id="useBrakeRatioBar" x="340" y="552" width="0" height="10" rx="5" class="inputBar" />
 <g id="gAspect">

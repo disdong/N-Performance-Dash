@@ -19,7 +19,7 @@ python3 build.py --language en
 
 ## 차량 신호를 연결할 때
 
-아래 파일은 `app/src/com/grandeur5w/` 아래에 있습니다.
+아래 파일은 `app/src/com/k7pe/` 아래에 있습니다.
 
 - `performance/Profile.java`, `systemcompat/FrameworkApprovals.java`, `performance/CanProfile.java`에서 제품, 펌웨어, 차량 입력 조건을 확인합니다. 포크할 때 대상 차량의 실제 정보와 맞는 설정을 추가하세요.
 - `performance/LiveClient.java`와 `performance/CanFrameRouter.java`에서 입력을 읽고, `performance/LiveModel.java`에서 값과 유효 시간을 관리합니다. 새 차종에서는 실제 단수와 기어 레버 위치를 따로 대조하고, 수신이 끊겼을 때 지난 값이 사라지는지도 확인하세요.
@@ -45,7 +45,7 @@ The Korean sources live in `app/`. The English build applies `english/strings.js
 
 ### Porting the dashboard
 
-Start in `app/src/com/grandeur5w/`.
+Start in `app/src/com/k7pe/`.
 
 - Check the target product, firmware and vehicle features in `performance/Profile.java`, `systemcompat/FrameworkApprovals.java` and `performance/CanProfile.java`. Add the verified values for your vehicle.
 - Follow the input path through `performance/LiveClient.java` and `performance/CanFrameRouter.java` to `performance/LiveModel.java`. Check the engaged gear separately from the selector position and verify that stale readings expire.

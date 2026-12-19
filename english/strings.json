@@ -1,7 +1,7 @@
 {
   "N 퍼포먼스 대시": "N Performance Dash",
   "N 퍼포먼스 대시 · K7": "N Performance Dash · K7",
-  "실차 차속 RPM 기어 외기온 변속기 온도 냉각수온 엔진오일 온도 흡기 온도 배터리 전압 타이어 공기압 가속페달 조향각 실사용 화면": "Live speed, RPM, gear, temperatures, battery voltage, tire pressure, accelerator and steering angle",
+  "실차 차속 RPM 기어 외기온 변속기 온도 냉각수온 엔진오일 온도 흡기 온도 배터리 전압 충전 전류 타이어 공기압 가속페달 조향각 실사용 화면": "Live speed, RPM, gear, temperatures, battery voltage and current, tire pressure, accelerator and steering angle",
   "뒤로가기": "Back",
   "배터리 전압": "Battery voltage",
   "모드 확인 중": "Checking mode",
@@ -148,7 +148,7 @@
   "수동 모드: 수신한 1~8단": "Manual · Reported gear from 1 to 8",
   "냉각수: 별도 수신 경로와 값 대조 확인": "Coolant readings match a second data source.",
   "변속기·엔진오일: 단위·유효성 추가 확인 중": "Transmission and engine oil readings and units are still under review.",
-  "공통 상단: 배터리 전압": "The header shows battery voltage.",
+  "공통 상단: 배터리 전압·충전 전류(+충전 / −방전)": "The header shows battery voltage and current (+ charging / − discharging).",
   "타이어 공기압": "Tire pressure",
   "타이어 네 바퀴 위치 사용자 실차 확인 완료": "All four wheel positions were checked on the vehicle.",
   "스티어링 휠: 주행 모드 연동 표시": "Steering mode follows the drive mode.",

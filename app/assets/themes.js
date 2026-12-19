@@ -13,6 +13,6 @@ document.documentElement.className='theme-'+id;document.getElementById('themePal
 document.getElementById('staticBackground').src='theme-backgrounds/'+id+'.png';
 var arc=document.getElementById('useRpmArc');arc.style.visibility=t.kind==='segments'?'hidden':'';
 segment.setAttribute('visibility',t.kind==='segments'?'visible':'hidden');segment.setAttribute('stroke-width',id==='carbon'?'14':'18');segment.setAttribute('d','');
-paint(rpmValue,stageValue,onValue,litValue);if(w.GrandeurLive&&w.GrandeurLive.refreshTheme)w.GrandeurLive.refreshTheme();return true;}
+paint(rpmValue,stageValue,onValue,litValue);if(w.K7PELive&&w.K7PELive.refreshTheme)w.K7PELive.refreshTheme();return true;}
 w.NTheme={apply:apply,id:function(){return current.id;},accent:function(){return current.accent;},track:function(){return current.track;},paintRpm:paint};apply('original');
 }(window));

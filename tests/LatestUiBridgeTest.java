@@ -1,11 +1,11 @@
-package com.grandeur5w.performance;
+package com.k7pe.performance;
 
 public final class LatestUiBridgeTest {
     private static int checks;
     private static void yes(boolean result){checks++;if(!result)throw new AssertionError("check "+checks);}
     private static LatestUiBridge ready(){LatestUiBridge b=new LatestUiBridge(250,2000);b.replaceDestroyedWebView(1);b.documentReady(1,1);return b;}
     public static void main(String[] args){
-        if(args.length>0){System.out.print(LatestUiBridge.documentScript("#document-test","window.GrandeurLive.render({sample:1})"));return;}
+        if(args.length>0){System.out.print(LatestUiBridge.documentScript("#document-test","window.K7PELive.render({sample:1})"));return;}
 
         LatestUiBridge b=ready();yes(b.offer(b.generationToken(),1,0,"A"));LatestUiBridge.Request a=b.take(0);yes(a!=null&&a.payload.equals("A"));
         for(int t=50;t<=1000;t+=50){yes(b.offer(b.generationToken(),1,t,"frame"+t));yes(b.take(t)==null);}

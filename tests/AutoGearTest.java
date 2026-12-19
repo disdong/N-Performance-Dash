@@ -1,4 +1,4 @@
-package com.grandeur5w.performance;
+package com.k7pe.performance;
 public final class AutoGearTest {
     static int checks;
     static void ck(boolean value,String why){checks++;if(!value)throw new AssertionError(why);}

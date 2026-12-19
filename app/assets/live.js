@@ -16,7 +16,7 @@
     }
     return {id:previous?previous.id:null,callback_delay_ms:previous?previous.callback_delay_ms:null,mode:texts.driveModeLabel||null,mode_event_elapsed_ms:freshFrame&&finite(freshFrame.modeEventMs,0,9007199254740991)?freshFrame.modeEventMs:null};
   }
-  var packetFields=['speed','rpm','outside','transmission','coolant','engineOil','voltage','gear','gearMode','pressureFL','pressureFR','pressureRL','pressureRR','tireUnitRaw','pedal','pedalRaw','steering','steeringRaw','steeringAgeMs','longitudinalG','lateralG','brakePressureBar','longitudinalMps2','lateralMps2','esp12LongRaw','esp12LatRaw','esp12PressureRaw','esp12LongFlags','esp12LatFlags','esp12PressureFlags','esp12AgeMs','esp12ReferenceOnly','esp12CalibrationVerified','brakeReferenceBar','brakePressureRatioPercent','brakeRatioSource','brakeRatioIsPedalPosition','streamLive','driveMode','driveModeLive','intake'];
+  var packetFields=['speed','rpm','outside','transmission','coolant','engineOil','voltage','gear','gearMode','pressureFL','pressureFR','pressureRL','pressureRR','tireUnitRaw','pedal','pedalRaw','steering','steeringRaw','steeringAgeMs','longitudinalG','lateralG','brakePressureBar','longitudinalMps2','lateralMps2','esp12LongRaw','esp12LatRaw','esp12PressureRaw','esp12LongFlags','esp12LatFlags','esp12PressureFlags','esp12AgeMs','esp12ReferenceOnly','esp12CalibrationVerified','brakeReferenceBar','brakePressureRatioPercent','brakeRatioSource','brakeRatioIsPedalPosition','streamLive','driveMode','driveModeLive','intake','batteryCurrent'];
   function receive(packet){
     var at=now(),transit=Date.now()-packet.t;
     if(!finite(packet.e,0,2147483647)||packet.e%1!==0||packet.e<epoch||!finite(packet.t,0,9007199254740991)||!finite(transit,0,250)||!Array.isArray(packet.d)||packet.d.length!==packetFields.length||!Array.isArray(packet.l)||packet.l.length!==16)return false;
@@ -35,7 +35,7 @@
     function expired(i){return (mask&(1<<i))!==0;}
     if(expired(0))data.speed=null;if(expired(1))data.rpm=null;if(expired(2))data.outside=null;
     if(expired(3))data.gear=!expired(4)&&!expired(5)&&/^D[1-8]$/.test(data.gear)?'D':null;if(expired(4))data.gearMode='기어 확인 중';if(expired(5))data.streamLive=false;
-    if(expired(6))data.transmission=null;if(expired(7))data.coolant=null;if(expired(8))data.engineOil=null;if(expired(9))data.voltage=null;
+    if(expired(6))data.transmission=null;if(expired(7))data.coolant=null;if(expired(8))data.engineOil=null;if(expired(9))data.voltage=data.batteryCurrent=null;
     if(expired(10)){data.pressureFL=data.pressureFR=data.pressureRL=data.pressureRR=null;data.tireUnitRaw=-1;}
     if(expired(11))data.pedal=null;if(expired(12))data.steering=null;
     if(expired(13)){data.longitudinalG=data.lateralG=data.brakePressureBar=data.longitudinalMps2=data.lateralMps2=null;}
@@ -67,7 +67,7 @@
     return viewportInfo;
   }
   function paintMode(label){text('driveModeLabel',label);attr('driveModeLabel','class','small '+(label==='SPORT'?'modeSport':label==='ECO'?'modeEco':label==='COMFORT'?'modeComfort':'muted'));}
-  function paintSteeringMode(mode){text('steeringMode',mode==='SPORT'?'SPORT':mode==='ECO'||mode==='COMFORT'?'comfort':'—');attr('useSteeringMode','class','reading useSteeringMode '+(mode==='SPORT'?'modeSport':mode==='ECO'||mode==='COMFORT'?'modeComfort':'muted'));}
+  function paintSteeringMode(mode){text('steeringMode',mode==='SPORT'?'SPORT':mode==='ECO'||mode==='COMFORT'?'COMFORT':'—');attr('useSteeringMode','class','reading useSteeringMode '+(mode==='SPORT'?'modeSport':mode==='ECO'||mode==='COMFORT'?'modeComfort':'muted'));}
   function rpmOffset(value){attr('useRpmArc','stroke-dashoffset',String(value*160/220));}
   function now(){return root.performance&&root.performance.now?root.performance.now():Date.now();}
   function finite(value,min,max){return typeof value==='number'&&isFinite(value)&&value>=min&&value<=max;}
@@ -140,7 +140,7 @@
     text('steering',steering?(data.steering>0?'−':data.steering<0?'+':'')+Math.abs(data.steering).toFixed(1):'—');paintSteeringGuide(data,steering);
   }
   function reset(){
-    initialDefaultShown=false;paintMode('모드 확인 중');renderDriving({});renderChassis({});text('voltage','—');paintSteeringMode(null);
+    initialDefaultShown=false;paintMode('모드 확인 중');renderDriving({});renderChassis({});text('voltage','—');text('batteryCurrent','—');paintSteeringMode(null);
     for(var w=0;w<4;w++)text(wheelKeys[w],'—');
     text('speed','—');text('rpm','—');text('outside','—');text('transmission','—');text('coolant','—');text('engineOil','—');text('intake','—');text('gear','—');text('gearMode','기어 확인 중');
     rpmOffset(691.151);rpmReading=null;shiftPaintStage=-1;paintShift();
@@ -160,7 +160,7 @@
       var validTemp=finite(data.outside,-40,60)&&data.outside>-40;text('outside',validTemp?(data.outside%1===0?data.outside.toFixed(0):data.outside.toFixed(1)):'—');
       text('transmission',thermal(data.transmission,-39,214));text('coolant',thermal(data.coolant,-47.25,142.5));text('engineOil',thermal(data.engineOil,-39.25,150.5));text('intake',finite(data.intake,-47.25,142.5)?Math.round(data.intake).toFixed(0):'—');
       var validGear=typeof data.gear==='string'&&/^(P|R|N|D[1-8]?|[1-8])$/.test(data.gear);var shownGear=validGear?data.gear:'—';if(validGear&&/^D[1-8]?$/.test(data.gear)&&displayMode==='SPORT')shownGear='S'+data.gear.substring(1);text('gear',shownGear);text('gearMode',typeof data.gearMode==='string'?data.gearMode:'기어 확인 중');
-      text('voltage',finite(data.voltage,6,22.383)?data.voltage.toFixed(2):'—');
+      text('voltage',finite(data.voltage,6,22.383)?data.voltage.toFixed(2):'—');text('batteryCurrent',finite(data.batteryCurrent,-327.68,327.67)?(data.batteryCurrent<-0.05?'−':'')+Math.abs(data.batteryCurrent).toFixed(1):'—');
       for(var w=0;w<4;w++)text(wheelKeys[w],data.tireUnitRaw===0?number(data[wheelKeys[w]],1,254):'—');
       renderDriving(data);renderChassis(data);rpmReading=finite(data.rpm,0,8000)?data.rpm:null;rpmOffset(691.151*(1-Math.min(rpmReading===null?0:rpmReading,RPM_LIMIT)/RPM_LIMIT));paintShift();return true;
     
@@ -171,7 +171,7 @@
   el('backButton').addEventListener('keydown',function(e){if(e.keyCode===13||e.keyCode===32){e.preventDefault();goBack();}},false);
   el('menuButton').addEventListener('click',openMenu,false);
   el('menuButton').addEventListener('keydown',function(e){if(e.keyCode===13||e.keyCode===32){e.preventDefault();openMenu();}},false);
-  root.GrandeurLive={
+  root.K7PELive={
     // Keep the existing native SPORT entry point; this app now has exactly one page.
     showUsePage:function(){return true;},
     refreshTheme:function(){shiftPaintStage=-1;paintShift();},

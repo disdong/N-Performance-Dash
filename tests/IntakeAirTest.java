@@ -1,4 +1,4 @@
-package com.grandeur5w.performance;
+package com.k7pe.performance;
 /** Intake air candidate (MICOM 0x23 byte 2) reaches the snapshot with its own lease. */
 public final class IntakeAirTest {
     static int checks;
@@ -23,6 +23,14 @@ public final class IntakeAirTest {
         ck(m.snapshot(ms(1600)).intake==null,"stale intake hidden");
         m.auxiliary(IntakeVoltageCandidate.decode(0x23,payload(110)),ms(1600));
         ck(m.snapshot(ms(1600)).intake==34.5,"new record replaces old");
+        byte[] bat={(byte)0x89,(byte)0x82,88,(byte)0xcc,(byte)0xa0,36,100,96};
+        IntakeVoltageCandidate v=IntakeVoltageCandidate.decode(0x07,bat);
+        ck(Math.abs(v.currentA-6.49)<1e-9,"battery current raw 0x8289 -> 6.49 A");
+        ck(Math.abs(v.candidate-14.396)<1e-4,"voltage unchanged");
+        m.auxiliary(v,ms(1600));
+        ck(m.snapshot(ms(1600)).batteryCurrent==6.49,"current shown with voltage");
+        bat[6]=(byte)0xe4;m.auxiliary(IntakeVoltageCandidate.decode(0x07,bat),ms(1600));
+        ck(m.snapshot(ms(1600)).batteryCurrent==null,"invalid sensor hides current too");
         m.streamClosed();
         ck(m.snapshot(ms(1600)).intake==null,"closed stream clears intake");
         System.out.println("INTAKE_AIR_CHECKS="+checks);
