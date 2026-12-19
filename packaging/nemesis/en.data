@@ -1,9 +1,9 @@
 [nemesis]
 version=1.1
-id=k7pe.performance.dash
+id=n.performance.dash
 name=N Performance Dash for K7 Premier (English)
 type=application
-package-version=1.0.41
+package-version=1.0.42
 short-desc="K7 Premier 3.0 GDI port of N Performance Dash by Disdong"
 detailed-desc="Based on N Performance Dash by L3V3L-Z3R0 (github.com/L3V3L-Z3R0/N-Performance-Dash). This port reads the K7 Premier (YG) 3.0 GDI with 8-speed automatic on the Korean Gen5W V039 head unit, and shows intake air temperature instead of N Active Sound. Unofficial port with its own release signature: remove the original N Performance Dash and earlier K7 test builds first."
 os=any

@@ -23,11 +23,15 @@
 | 안드로이드 패키지 | `com.grandeur5w.performance` | `com.k7pe.performance` |
 | 자바 폴더 | `app/src/com/grandeur5w/` | `app/src/com/k7pe/` |
 | 화면 스크립트 연결 이름 | `window.GrandeurLive` | `window.K7PELive` |
-| NEMESIS 패키지 ID | `n.performance.dash` | `k7pe.performance.dash` |
+| NEMESIS 패키지 ID | `n.performance.dash` | `n.performance.dash` (바꾸지 않음, 아래 참고) |
 
 패키지 이름이 달라서 원작 앱이나 이전 테스트판(yg.1, yg.2)과는 **별개의 앱**으로 설치됩니다.
 둘 다 깔려 있으면 같은 차량 데이터를 동시에 읽으므로, 새 판을 설치하기 전에 NEMESIS에서 이전 패키지를 Uninstall하세요.
 테마, 브레이크 기준값 같은 설정은 새 앱에서 다시 정해야 합니다.
+
+NEMESIS 패키지 ID(`.data` 파일의 `id=`)는 원작과 같은 `n.performance.dash`로 둡니다.
+1.0.40~1.0.41에서 `k7pe.performance.dash`로 바꿨더니 패키지 스토어에 이름과 Package ID가 빈칸으로 뜨고 설치가 "Operation failed"로 실패했습니다.
+ID에 숫자가 들어가거나 처음 보는 ID면 NEMESIS가 패키지 정보를 못 읽는 것으로 보입니다. 이 값은 패키지 스토어 안에서만 쓰는 이름이라 앱 동작과는 관계없습니다.
 
 ## 바꾸지 말아야 할 것
 
