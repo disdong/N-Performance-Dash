@@ -1,5 +1,5 @@
 package com.grandeur5w.performance;
-import android.content.Context;import android.os.SystemClock;import java.util.concurrent.atomic.AtomicBoolean;import org.json.JSONObject;
+import android.content.Context;import java.util.Map;import android.os.SystemClock;import java.util.concurrent.atomic.AtomicBoolean;import org.json.JSONObject;
 /** Gateway periodic mode authority; System listener is diagnostic plus reverse status only. */
 final class AutoSportMonitor implements Runnable {
     interface Host {boolean enabled();boolean screenOn();boolean shouldRun();void status(String text);void launch(AutoSportMonitor owner,AutoSportPolicy policy,long ticket);}
@@ -65,7 +65,7 @@ final class AutoSportMonitor implements Runnable {
         if(!profile.matches||!verified.optBoolean("ok")){terminal=true;state("차량 소프트웨어 확인 필요");return;}
         boolean configured=false;
         while(running()){
-            if(!configured){configured=CanProfile.matches(context,OemFeatureReadPlan.read(true));if(!configured){state("차량 CAN 구성 확인 중");Thread.sleep(1000);continue;}}
+            if(!configured){Map<String,Object> config=OemFeatureReadPlan.read(true,profile.ygpe());configured=CanProfile.matches(context,config)||profile.ygpe();log("configuration",new JSONObject(config));if(!configured){state("차량 CAN 구성 확인 중");Thread.sleep(1000);continue;}}
             lastStep=0;reversals.clear();broken=false;final long epoch=session.incrementAndGet();policy.lost();policy.enabled(host.enabled());AutoModeFeed.clear();registered=false;
             try{
                 endpoint=BinderAccess.connect(ReadContract.SYSTEM_SERVICE,ReadContract.SYSTEM_DESCRIPTOR,new BinderAccess.Sink(){

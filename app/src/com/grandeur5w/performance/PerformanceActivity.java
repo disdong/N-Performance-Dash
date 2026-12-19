@@ -45,7 +45,7 @@ public final class PerformanceActivity extends Activity {
         viewport=new FrameLayout(this);viewport.setBackgroundColor(0xff091016);
         viewport.addView(screen,new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT,FrameLayout.LayoutParams.MATCH_PARENT));
         setContentView(viewport);viewport.getViewTreeObserver().addOnGlobalLayoutListener(viewportLayout);viewport.getViewTreeObserver().addOnDrawListener(drawObserver);viewport.post(viewportCheck);screen.loadUrl(dashboardUrl);
-        soundLink=new ActiveSoundLink(this,new ActiveSoundLink.Listener(){public void changed(String state,boolean enabled,String message){if(!destroyed&&visible&&loaded&&screen!=null)screen.evaluateJavascript("window.NSound&&window.NSound.state("+JSONObject.quote(state)+","+enabled+","+JSONObject.quote(message)+");",null);}});
+        // K7 build: the N Active Sound panel is replaced by intake air temperature, so no sound link is opened (soundLink stays null).
     }
     private void enterFullscreen(){
         // Fill the display; the N logo uses the existing Activity back action.
@@ -66,7 +66,7 @@ public final class PerformanceActivity extends Activity {
     @Override public void onWindowFocusChanged(boolean hasFocus){super.onWindowFocusChanged(hasFocus);UiForeground.focus(this,hasFocus);if(hasFocus)enterFullscreen();uiDiagnostic(hasFocus?"ui_focused":"ui_focus_lost");}
     private void uiDiagnostic(final String type){
         final JSONObject data=new JSONObject();try{Intent intent=getIntent();String request=intent==null?null:intent.getStringExtra(AutoSportService.REQUEST);
-            data.put("pid",ModeTrace.pid());data.put("observed_ns",SystemClock.elapsedRealtimeNanos());data.put("UI_visible",visible);data.put("ui_session",uiSession);data.put("version","1.0.36");
+            data.put("pid",ModeTrace.pid());data.put("observed_ns",SystemClock.elapsedRealtimeNanos());data.put("UI_visible",visible);data.put("ui_session",uiSession);data.put("version","1.0.36-yg.2");
             if(viewport!=null){data.put("viewport_x",viewportOrigin[0]);data.put("viewport_y",viewportOrigin[1]);data.put("viewport_width",viewport.getWidth());data.put("viewport_height",viewport.getHeight());
                 data.put("visible_frame_left",visibleFrame.left);data.put("visible_frame_top",visibleFrame.top);data.put("visible_frame_right",visibleFrame.right);data.put("visible_frame_bottom",visibleFrame.bottom);
                 if(screen!=null&&screen.getLayoutParams() instanceof FrameLayout.LayoutParams){FrameLayout.LayoutParams p=(FrameLayout.LayoutParams)screen.getLayoutParams();data.put("content_left_margin",p.leftMargin);data.put("content_top_margin",p.topMargin);data.put("content_right_margin",p.rightMargin);data.put("content_bottom_margin",p.bottomMargin);}}
@@ -121,7 +121,7 @@ public final class PerformanceActivity extends Activity {
         new PanelDialogs(this).setTitle("N 퍼포먼스 대시 설정")
             .setItems(new String[]{"테마 · "+ThemePalette.load(this).name,"다시 연결","연결 정보","브레이크 100% 기준","SPORT 자동 표시: "+(AutoSportService.enabled(this)?"켜짐":"꺼짐"),"진단 로그 내보내기","앱 닫기"},new DialogInterface.OnClickListener(){public void onClick(DialogInterface d,int which){
                 if(which==0)themePicker();else if(which==1)begin();else if(which==2){LiveModel.Snapshot s=client==null?null:client.model.snapshot(SystemClock.elapsedRealtimeNanos());
-                    new PanelDialogs(PerformanceActivity.this).setTitle("연결 정보").setMessage((s==null?"연결 대기":s.status)+"\nV039 · 3.0 LPI\n초기 표시: COMFORT · 실제 모드 수신 후 갱신\n자동 모드: ECO·COMFORT D1~D6 / SPORT S1~S6\n수동 모드: 수신한 1~6단\n냉각수: 별도 수신 경로와 값 대조 확인\n변속기·엔진오일: 단위·유효성 추가 확인 중\n공통 상단: 배터리 전압\n타이어 공기압\n타이어 네 바퀴 위치 사용자 실차 확인 완료\n스티어링 휠: 주행 모드 연동 표시\nRPM 게이지 상한: 6,500\n변속 표시: 4,500 주의 / 6,000 빨강 / 6,200 점멸\nTHROTTLE: 가속페달 조작량\n조향각\n조향 표시: 왼쪽− / 오른쪽+, 영점 보정 없음\n종·횡G·브레이크 압력 참고값\n차량 그림 후미등: 압력 1 bar 이상 연동 표시\n공개규격 환산·검증 중, 경사 성분·영점 보정 없음\nSPORT 자동 표시: "+(AutoSportService.enabled(PerformanceActivity.this)?"켜짐":"꺼짐")+"\n"+AutoSportService.status()+"\n앱 버전: 1.0.36").setPositiveButton("확인",null).show();}
+                    new PanelDialogs(PerformanceActivity.this).setTitle("연결 정보").setMessage((s==null?"연결 대기":s.status)+"\nV039 · 3.0 LPI\n초기 표시: COMFORT · 실제 모드 수신 후 갱신\n자동 모드: ECO·COMFORT D1~D8 / SPORT S1~S8\n수동 모드: 수신한 1~8단\n냉각수: 별도 수신 경로와 값 대조 확인\n변속기·엔진오일: 단위·유효성 추가 확인 중\n공통 상단: 배터리 전압\n타이어 공기압\n타이어 네 바퀴 위치 사용자 실차 확인 완료\n스티어링 휠: 주행 모드 연동 표시\nRPM 게이지 상한: 6,500\n변속 표시: 4,500 주의 / 6,000 빨강 / 6,200 점멸\nTHROTTLE: 가속페달 조작량\n조향각\n조향 표시: 왼쪽− / 오른쪽+, 영점 보정 없음\n종·횡G·브레이크 압력 참고값\n차량 그림 후미등: 압력 1 bar 이상 연동 표시\n공개규격 환산·검증 중, 경사 성분·영점 보정 없음\nSPORT 자동 표시: "+(AutoSportService.enabled(PerformanceActivity.this)?"켜짐":"꺼짐")+"\n"+AutoSportService.status()+"\n앱 버전: 1.0.36").setPositiveButton("확인",null).show();}
                 else if(which==3)brakeReferenceDialog();
                 else if(which==4){AutoSportService.setEnabled(PerformanceActivity.this,!AutoSportService.enabled(PerformanceActivity.this));AutoSportService.ui(PerformanceActivity.this,true);}
                 else if(which==5){if(ModeTrace.busy()||ThrottleTrace.busy()){new PanelDialogs(PerformanceActivity.this).setMessage("추적 종료 후 내보내세요. 종료 시 추적 로그는 자동 복사됩니다.").setPositiveButton("확인",null).show();}else{exportPending=true;waitingLease=false;if(client!=null)client.stop();}}
@@ -173,7 +173,7 @@ public final class PerformanceActivity extends Activity {
         }catch(Exception error){state="invalid_reply";}
         if("late_reply".equals(reason))state="late_reply";
         final JSONObject info=new JSONObject();try{
-            info.put("version","1.0.36");info.put("ui_session",uiSession);info.put("epoch",sample.epoch);info.put("sample_id",sample.id);info.put("observed_ns",sample.at);
+            info.put("version","1.0.36-yg.2");info.put("ui_session",uiSession);info.put("epoch",sample.epoch);info.put("sample_id",sample.id);info.put("observed_ns",sample.at);
             info.put("UI_visible",visible);info.put("window_focus_at_submit",sample.windowFocus);info.put("window_focus_at_reply",hasWindowFocus());info.put("window_ms",sample.windowNs/1000000.0);info.put("ui_ticks",sample.ticks);info.put("native_draw_callbacks",sample.draws);
             info.put("max_tick_gap_ms",sample.maxTickGapNs/1000000.0);info.put("max_draw_callback_gap_ms",sample.maxDrawGapNs/1000000.0);info.put("max_main_queue_late_ms",sample.maxQueueLateNs/1000000.0);
             info.put("max_main_work_ms",Math.max(sample.previousMaxWorkNs,Math.max(0,sample.mainWorkNs))/1000000.0);

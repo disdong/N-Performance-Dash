@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self' data:; media-src 'none'; object-src 'none'; frame-src 'none'">
-<title>N 퍼포먼스 대시 · 그랜저</title><link rel="stylesheet" href="styles.css"><link id="themePaletteStyle" rel="stylesheet" href="themes.css">
+<title>N 퍼포먼스 대시 · K7</title><link rel="stylesheet" href="styles.css"><link id="themePaletteStyle" rel="stylesheet" href="themes.css">
 </head>
 <body><main>
-<img id="staticBackground" src="theme-backgrounds/original.png" alt="" aria-hidden="true"><svg id="dashboardRoot" viewBox="0 0 1600 600" preserveAspectRatio="none" role="img" aria-label="실차 차속 RPM 기어 외기온 변속기 온도 냉각수온 엔진오일 온도 배터리 전압 타이어 공기압 가속페달 조향각 실사용 화면" xmlns="http://www.w3.org/2000/svg">
+<img id="staticBackground" src="theme-backgrounds/original.png" alt="" aria-hidden="true"><svg id="dashboardRoot" viewBox="0 0 1600 600" preserveAspectRatio="none" role="img" aria-label="실차 차속 RPM 기어 외기온 변속기 온도 냉각수온 엔진오일 온도 흡기 온도 배터리 전압 타이어 공기압 가속페달 조향각 실사용 화면" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="background"><stop stop-color="#101d27" /><stop offset="1" stop-color="#091016" /></linearGradient>
 <radialGradient id="rearLightSpread" gradientUnits="userSpaceOnUse" cx="90" cy="400" r="140" gradientTransform="translate(0 400) scale(1 .4) translate(0 -400)">
 <stop offset="0" stop-color="#ff263c" stop-opacity=".60" /><stop offset=".32" stop-color="#ff263c" stop-opacity=".30" /><stop offset=".68" stop-color="#ff263c" stop-opacity=".10" /><stop offset="1" stop-color="#ff263c" stop-opacity="0" />
@@ -42,22 +42,7 @@
 <text x="894" y="508" text-anchor="end" class="useMuted" id="useLongMps" />
 <text x="894" y="551" text-anchor="end" class="reading liveGValue" id="useLatG">—</text>
 <text x="894" y="573" text-anchor="end" class="useMuted" id="useLatMps" />
-<g id="soundPanel">
-
-
-<g id="soundIndicator" aria-label="사운드 상태 확인 중" pointer-events="none"><circle cx="937" cy="522" r="12" class="soundIndicatorHalo"/><circle cx="937" cy="522" r="6.5" class="soundIndicatorCore"/></g>
-<g id="soundPowerButton" role="switch" tabindex="0" aria-label="액티브 사운드 전원" aria-checked="false" aria-disabled="true">
-<rect x="952" y="490" width="100" height="64" rx="10" class="soundToggleHit"/>
-<rect x="958" y="502" width="88" height="40" rx="20" class="soundToggleTrack"/>
-<text id="soundPowerLabel" x="1023" y="527" text-anchor="middle" class="soundToggleText">—</text>
-<circle id="soundToggleThumb" cx="978" cy="522" r="16" class="soundToggleThumb"/>
-</g>
-<g id="soundSettingsButton" role="button" tabindex="0" aria-label="N 액티브 사운드 스튜디오 열기">
-<rect x="1060" y="490" width="70" height="64" rx="8" class="soundButtonBox"/>
-<path d="M-3-13H3L4-9L7-7L11-8L14-3L11 0L11 3L14 6L11 11L7 10L4 12L3 16H-3L-4 12L-7 10L-11 11L-14 6L-11 3L-11 0L-14-3L-11-8L-7-7L-4-9Z M0-4A5 5 0 1 0 0 6A5 5 0 1 0 0-4Z" transform="translate(1095 521)" fill-rule="evenodd" class="soundGear"/>
-</g>
-<text id="soundStatus" x="1032" y="575" text-anchor="middle" class="soundStatus">연결 대기</text>
-</g>
+<text x="1070" y="541" text-anchor="end" class="reading useIntake" id="useIntake">—</text>
 <text x="1518" y="154" text-anchor="end" class="reading guideSteering" id="useSteering">—</text><g id="useSteeringGuide" visibility="hidden" aria-label="조향각 연동 참고 가이드 · 실제 주행 궤적 아님">
 <path id="useGuideBand" d="" class="guideBand" />
 <path id="useGuideLeft" d="" class="guideRail" /><path id="useGuideRight" d="" class="guideRail" />

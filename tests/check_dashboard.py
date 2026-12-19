@@ -12,4 +12,4 @@ with tempfile.TemporaryDirectory() as classes:
     for test in tests:
         subprocess.run(["java", "-cp", classes, "com.grandeur5w.performance." + test.stem],
                        check=True)
-subprocess.run(["node", HERE / "check_sound_controls.cjs"], check=True)
+subprocess.run(["node", HERE / "check_dashboard_controls.cjs"], check=True)

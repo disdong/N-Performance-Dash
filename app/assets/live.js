@@ -16,11 +16,11 @@
     }
     return {id:previous?previous.id:null,callback_delay_ms:previous?previous.callback_delay_ms:null,mode:texts.driveModeLabel||null,mode_event_elapsed_ms:freshFrame&&finite(freshFrame.modeEventMs,0,9007199254740991)?freshFrame.modeEventMs:null};
   }
-  var packetFields=['speed','rpm','outside','transmission','coolant','engineOil','voltage','gear','gearMode','pressureFL','pressureFR','pressureRL','pressureRR','tireUnitRaw','pedal','pedalRaw','steering','steeringRaw','steeringAgeMs','longitudinalG','lateralG','brakePressureBar','longitudinalMps2','lateralMps2','esp12LongRaw','esp12LatRaw','esp12PressureRaw','esp12LongFlags','esp12LatFlags','esp12PressureFlags','esp12AgeMs','esp12ReferenceOnly','esp12CalibrationVerified','brakeReferenceBar','brakePressureRatioPercent','brakeRatioSource','brakeRatioIsPedalPosition','streamLive','driveMode','driveModeLive'];
+  var packetFields=['speed','rpm','outside','transmission','coolant','engineOil','voltage','gear','gearMode','pressureFL','pressureFR','pressureRL','pressureRR','tireUnitRaw','pedal','pedalRaw','steering','steeringRaw','steeringAgeMs','longitudinalG','lateralG','brakePressureBar','longitudinalMps2','lateralMps2','esp12LongRaw','esp12LatRaw','esp12PressureRaw','esp12LongFlags','esp12LatFlags','esp12PressureFlags','esp12AgeMs','esp12ReferenceOnly','esp12CalibrationVerified','brakeReferenceBar','brakePressureRatioPercent','brakeRatioSource','brakeRatioIsPedalPosition','streamLive','driveMode','driveModeLive','intake'];
   function receive(packet){
     var at=now(),transit=Date.now()-packet.t;
-    if(!finite(packet.e,0,2147483647)||packet.e%1!==0||packet.e<epoch||!finite(packet.t,0,9007199254740991)||!finite(transit,0,250)||!Array.isArray(packet.d)||packet.d.length!==packetFields.length||!Array.isArray(packet.l)||packet.l.length!==15)return false;
-    for(var i=0;i<15;i++)if(!finite(packet.l[i],0,i===14?2000:1500))return false;
+    if(!finite(packet.e,0,2147483647)||packet.e%1!==0||packet.e<epoch||!finite(packet.t,0,9007199254740991)||!finite(transit,0,250)||!Array.isArray(packet.d)||packet.d.length!==packetFields.length||!Array.isArray(packet.l)||packet.l.length!==16)return false;
+    for(var i=0;i<16;i++)if(!finite(packet.l[i],0,i===14?2000:1500))return false;
     if(typeof packet.d[39]!=='boolean')return false;
     var data={source:'v039',epoch:packet.e};for(var k=0;k<packetFields.length;k++)data[packetFields[k]]=packet.d[k];
     data.driveModeInitialDefault=packet.b===true;
@@ -29,22 +29,22 @@
   }
   function expireFrame(frame,at,refresh){
     if(at<frame.last||at<frame.at){freshFrame=null;last=-1;reset();return false;}frame.last=at;
-    var age=at-frame.at,mask=0;for(var i=0;i<15;i++)if(age>=frame.leases[i])mask|=1<<i;
+    var age=at-frame.at,mask=0;for(var i=0;i<16;i++)if(age>=frame.leases[i])mask|=1<<i;
     if(!refresh&&mask===frame.mask)return true;frame.mask=mask;
     var data={};for(var key in frame.data)if(Object.prototype.hasOwnProperty.call(frame.data,key))data[key]=frame.data[key];
     function expired(i){return (mask&(1<<i))!==0;}
     if(expired(0))data.speed=null;if(expired(1))data.rpm=null;if(expired(2))data.outside=null;
-    if(expired(3))data.gear=!expired(4)&&!expired(5)&&/^D[1-6]$/.test(data.gear)?'D':null;if(expired(4))data.gearMode='기어 확인 중';if(expired(5))data.streamLive=false;
+    if(expired(3))data.gear=!expired(4)&&!expired(5)&&/^D[1-8]$/.test(data.gear)?'D':null;if(expired(4))data.gearMode='기어 확인 중';if(expired(5))data.streamLive=false;
     if(expired(6))data.transmission=null;if(expired(7))data.coolant=null;if(expired(8))data.engineOil=null;if(expired(9))data.voltage=null;
     if(expired(10)){data.pressureFL=data.pressureFR=data.pressureRL=data.pressureRR=null;data.tireUnitRaw=-1;}
     if(expired(11))data.pedal=null;if(expired(12))data.steering=null;
     if(expired(13)){data.longitudinalG=data.lateralG=data.brakePressureBar=data.longitudinalMps2=data.lateralMps2=null;}
-    if(expired(14)){data.driveModeLive=false;data.driveMode=null;}if(age>=1500)data.driveModeInitialDefault=false;
+    if(expired(14)){data.driveModeLive=false;data.driveMode=null;}if(age>=1500)data.driveModeInitialDefault=false;if(expired(15))data.intake=null;
     if(typeof data.steeringAgeMs==='number'&&data.steeringAgeMs>=0)data.steeringAgeMs+=age;
     if(typeof data.esp12AgeMs==='number'&&data.esp12AgeMs>=0)data.esp12AgeMs+=age;
     return renderReading(data,refresh);
   }
-  var useText={speed:'useSpeed',rpm:'useRpm',gear:'useGear',gearMode:'useGearMode',shiftHint:'useShiftHint',outside:'useOutside',transmission:'useTransmission',coolant:'useCoolant',engineOil:'useEngineOil',steeringMode:'useSteeringMode',pedal:'usePedal',steering:'useSteering',longitudinalG:'useLongG',lateralG:'useLatG',longitudinalMps:'useLongMps',lateralMps:'useLatMps',brakePressureBar:'useBrakeBar',pressureFL:'usePressureFL',pressureFR:'usePressureFR',pressureRL:'usePressureRL',pressureRR:'usePressureRR'};
+  var useText={speed:'useSpeed',rpm:'useRpm',gear:'useGear',gearMode:'useGearMode',shiftHint:'useShiftHint',outside:'useOutside',transmission:'useTransmission',coolant:'useCoolant',engineOil:'useEngineOil',intake:'useIntake',steeringMode:'useSteeringMode',pedal:'usePedal',steering:'useSteering',longitudinalG:'useLongG',lateralG:'useLatG',longitudinalMps:'useLongMps',lateralMps:'useLatMps',brakePressureBar:'useBrakeBar',pressureFL:'usePressureFL',pressureFR:'usePressureFR',pressureRL:'usePressureRL',pressureRR:'usePressureRR'};
   function el(id){return nodes[id]||(nodes[id]=document.getElementById(id));}
   function text(id,value){id=useText[id]||id;value=String(value);if(texts[id]!==value){el(id).textContent=value;texts[id]=value;}}
   function attr(id,key,value){value=String(value);var saved=attrs[id]||(attrs[id]={});if(saved[key]!==value){el(id).setAttribute(key,value);saved[key]=value;}}
@@ -121,7 +121,7 @@
   }
   // Uncalibrated screen-space schematic, not a vehicle trajectory or clearance aid.
   function paintSteeringGuide(data,validSteering){
-    var visible=validSteering&&data.streamLive===true&&finite(data.steeringAgeMs,0,1499)&&typeof data.gear==='string'&&/^(P|N|D[1-6]?|[1-6])$/.test(data.gear);
+    var visible=validSteering&&data.streamLive===true&&finite(data.steeringAgeMs,0,1499)&&typeof data.gear==='string'&&/^(P|N|D[1-8]?|[1-8])$/.test(data.gear);
     attr('useSteeringGuide','visibility',visible?'visible':'hidden');
     if(!visible){guideAngle=null;for(var i=0;i<4;i++)attr(guidePaths[i],'d','');return;}
     if(guideAngle===data.steering)return;guideAngle=data.steering;
@@ -142,7 +142,7 @@
   function reset(){
     initialDefaultShown=false;paintMode('모드 확인 중');renderDriving({});renderChassis({});text('voltage','—');paintSteeringMode(null);
     for(var w=0;w<4;w++)text(wheelKeys[w],'—');
-    text('speed','—');text('rpm','—');text('outside','—');text('transmission','—');text('coolant','—');text('engineOil','—');text('gear','—');text('gearMode','기어 확인 중');
+    text('speed','—');text('rpm','—');text('outside','—');text('transmission','—');text('coolant','—');text('engineOil','—');text('intake','—');text('gear','—');text('gearMode','기어 확인 중');
     rpmOffset(691.151);rpmReading=null;shiftPaintStage=-1;paintShift();
   }
   for(var i=0;i<16;i++){
@@ -158,8 +158,8 @@
       paintMode(displayMode||'모드 확인 중');paintSteeringMode(displayMode);
       if(refresh)last=now();text('speed',number(data.speed,0,300));text('rpm',number(data.rpm,0,8000));
       var validTemp=finite(data.outside,-40,60)&&data.outside>-40;text('outside',validTemp?(data.outside%1===0?data.outside.toFixed(0):data.outside.toFixed(1)):'—');
-      text('transmission',thermal(data.transmission,-39,214));text('coolant',thermal(data.coolant,-47.25,142.5));text('engineOil',thermal(data.engineOil,-39.25,150.5));
-      var validGear=typeof data.gear==='string'&&/^(P|R|N|D[1-6]?|[1-6])$/.test(data.gear);var shownGear=validGear?data.gear:'—';if(validGear&&/^D[1-6]?$/.test(data.gear)&&displayMode==='SPORT')shownGear='S'+data.gear.substring(1);text('gear',shownGear);text('gearMode',typeof data.gearMode==='string'?data.gearMode:'기어 확인 중');
+      text('transmission',thermal(data.transmission,-39,214));text('coolant',thermal(data.coolant,-47.25,142.5));text('engineOil',thermal(data.engineOil,-39.25,150.5));text('intake',finite(data.intake,-47.25,142.5)?Math.round(data.intake).toFixed(0):'—');
+      var validGear=typeof data.gear==='string'&&/^(P|R|N|D[1-8]?|[1-8])$/.test(data.gear);var shownGear=validGear?data.gear:'—';if(validGear&&/^D[1-8]?$/.test(data.gear)&&displayMode==='SPORT')shownGear='S'+data.gear.substring(1);text('gear',shownGear);text('gearMode',typeof data.gearMode==='string'?data.gearMode:'기어 확인 중');
       text('voltage',finite(data.voltage,6,22.383)?data.voltage.toFixed(2):'—');
       for(var w=0;w<4;w++)text(wheelKeys[w],data.tireUnitRaw===0?number(data[wheelKeys[w]],1,254):'—');
       renderDriving(data);renderChassis(data);rpmReading=finite(data.rpm,0,8000)?data.rpm:null;rpmOffset(691.151*(1-Math.min(rpmReading===null?0:rpmReading,RPM_LIMIT)/RPM_LIMIT));paintShift();return true;
@@ -182,20 +182,4 @@
     clear:function(){last=-1;freshFrame=null;reset();}
   };
   reset();if(root.addEventListener)root.addEventListener('resize',fitDashboard,false);fitDashboard();root.setInterval(function(){var at=now();if(!freshFrame&&last>=0&&(at<last||at-last>=1800)){last=-1;reset();}else{if(freshFrame)expireFrame(freshFrame,at,false);paintShift();}},50);
-}(window));
-
-(function(w){'use strict';
-var button=document.getElementById('soundPowerButton'),settings=document.getElementById('soundSettingsButton'),label=document.getElementById('soundPowerLabel'),status=document.getElementById('soundStatus'),indicator=document.getElementById('soundIndicator'),thumb=document.getElementById('soundToggleThumb'),enabled=false,switchOn=false,switchRight=false,last='';
-function activate(el,fn){el.addEventListener('click',fn,false);el.addEventListener('keydown',function(e){if(e.keyCode===13||e.keyCode===32){e.preventDefault();fn();}},false);}
-activate(button,function(){if(enabled)w.location.href='nperf://sound-power';});activate(settings,function(){w.location.href='nperf://sound-settings';});
-w.NSound={state:function(value,ready,message){
-var text=value==='on'?'ON':value==='off'?'OFF':value==='preparing'||value==='pending'?'…':'—';
-var detail=value==='preparing'?'사운드 준비 중':value==='pending'?'변경 중':value==='unavailable'?(message||'연결 대기'):'';
-var key=value+'|'+ready+'|'+detail;if(key===last)return;last=key;enabled=!!ready;
-if(value!=='pending'){switchOn=value==='on';switchRight=switchOn||value==='preparing';}
-button.setAttribute('aria-checked',switchOn?'true':'false');button.setAttribute('aria-busy',value==='pending'||value==='preparing'?'true':'false');thumb.setAttribute('cx',switchRight?'1026':'978');label.setAttribute('x',switchRight?'981':'1023');
-button.setAttribute('class',value==='on'?'soundOn':'');button.setAttribute('aria-disabled',enabled?'false':'true');button.setAttribute('aria-label','액티브 사운드 '+(value==='on'||value==='preparing'?'끄기':'켜기'));
-indicator.setAttribute('class',value==='on'?'soundIndicatorOn':value==='off'?'soundIndicatorOff':value==='preparing'||value==='pending'?'soundIndicatorLoading':'');indicator.setAttribute('aria-label',value==='on'?'사운드 켜짐':value==='off'?'사운드 꺼짐':value==='preparing'||value==='pending'?'사운드 변경 중':'사운드 상태 확인 중');
-label.textContent=text;status.textContent=detail;
-}};
 }(window));

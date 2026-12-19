@@ -14,7 +14,7 @@ import java.util.Set;
 
 /** Exact whole-state disk guard. No Android API, service lookup, execution or writes. */
 public final class FrameworkStateVerifier {
-    public static final String ORIGINAL="original", CANDIDATE="mode-system-0.1", UNVERIFIED="unverified";
+    public static final String ORIGINAL="original", CANDIDATE="mode-system-0.1", UNVERIFIED="unverified", OBSERVED="observed-unpinned";
     private static final String DIRECTORY="/system/framework";
     private static final String JAR=DIRECTORY+"/automotive-service.jar", ODEX=DIRECTORY+"/automotive-service.odex";
     private FrameworkStateVerifier() {}
@@ -59,6 +59,30 @@ public final class FrameworkStateVerifier {
         InputStream open(File file)throws IOException{return new FileInputStream(file);}
     }
     public static Result verify(boolean buildMatches,Manifest approved){return verify(buildMatches,approved,new Disk());}
+    /** Unpinned build: hash every manifest path that exists, compare nothing. ok only if the common files and the jar are readable. */
+    public static Result observe(Manifest approved){return observe(approved,new Disk());}
+    static Result observe(Manifest approved,Disk disk){
+        Map<String,String> hashes=new LinkedHashMap<String,String>(),diagnostics=new LinkedHashMap<String,String>();
+        if(approved==null||disk==null){diagnostics.put("manifest","missing_manifest");return new Result(false,UNVERIFIED,hashes,diagnostics);}
+        boolean ok=true;
+        try{
+            for(Entry e:approved.common)ok&=observeOne(disk,e.path,hashes,diagnostics,true);
+            ok&=observeOne(disk,JAR,hashes,diagnostics,true);
+            observeOne(disk,ODEX,hashes,diagnostics,false);
+        }catch(Exception failure){ok=false;diagnostics.put("read_error",failure.getClass().getSimpleName());}
+        diagnostics.put("state","hashes_recorded_not_compared");
+        return new Result(ok,ok?OBSERVED:UNVERIFIED,hashes,diagnostics);
+    }
+    private static final long OBSERVE_CAP=16L*1024*1024;
+    private static boolean observeOne(Disk disk,String path,Map<String,String> hashes,Map<String,String> diagnostics,boolean required)throws Exception{
+        File file=disk.file(path);
+        if(!file.isFile()){diagnostics.put(path,required?"missing":"absent");return !required;}
+        long size=file.length();
+        if(size<=0||size>OBSERVE_CAP){diagnostics.put(path,"size_outside_cap:"+size);return !required;}
+        String hash=read(disk,path,new long[]{size});
+        if(hash==null){diagnostics.put(path,"unreadable");return !required;}
+        hashes.put(path,hash);diagnostics.put(path,"bytes:"+size);return true;
+    }
 
     static Result verify(boolean buildMatches,Manifest approved,Disk disk){
         Map<String,String> hashes=new LinkedHashMap<String,String>(),diagnostics=new LinkedHashMap<String,String>();

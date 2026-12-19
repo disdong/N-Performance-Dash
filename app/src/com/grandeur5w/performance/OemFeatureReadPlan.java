@@ -31,7 +31,10 @@ public final class OemFeatureReadPlan {
 
     public static String[] fixedFeatureKeys() { return KEYS.clone(); }
 
-    public static Map<String, Object> read(boolean existingDeviceGatePassed) {
+    public static Map<String, Object> read(boolean existingDeviceGatePassed) { return read(existingDeviceGatePassed, false); }
+
+    /** unpinnedFramework: the device gate matched a build whose framework2 hash is not pinned yet (YG). */
+    public static Map<String, Object> read(boolean existingDeviceGatePassed, boolean unpinnedFramework) {
         Map<String, Object> out = map();
         out.put("source", "V039_OEMFeature_read_init_audit");
         out.put("runtime_CarInfo_or_parser_state", Boolean.FALSE);
@@ -56,7 +59,8 @@ public final class OemFeatureReadPlan {
 
         Map<String, Object> framework = hashFile(new File("/system/framework/framework2.odex"), 2 * 1024 * 1024);
         out.put("framework2", framework);
-        if (!FRAMEWORK2_SHA256.equals(framework.get("sha256"))) {
+        out.put("framework2_pinned", Boolean.valueOf(!unpinnedFramework));
+        if (!unpinnedFramework && !FRAMEWORK2_SHA256.equals(framework.get("sha256"))) {
             out.put("status", "skipped_OEM_reflection_framework2_unverified");
             return out;
         }

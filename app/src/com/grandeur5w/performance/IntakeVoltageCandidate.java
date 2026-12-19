@@ -21,10 +21,12 @@ public final class IntakeVoltageCandidate {
             boundaryValue=rawValue==0||rawValue==0x3fff;
         }else{
             field="intake";rawOffset=2;rawValue=payload[2]&255;
-            candidate=null;unit=null;formula=null;
-            mappingStatus="EMS15_raw_only_byte2_reference_slot_not_V039_IAT_mapping";
-            stateBit=invalidBit=errorBit=socRaw=-1;
             boundaryValue=rawValue==0||rawValue==255;
+            // YG drive log: raw 104..110 idling, 96 at 90 km/h. The 0.75/-48 scale
+            // (same as coolant) gives 24..34 C; raw-40 would read 56..70 C. Unverified.
+            candidate=boundaryValue?null:Double.valueOf(rawValue*0.75d-48d);unit="C";formula="raw * 0.75 - 48";
+            mappingStatus="YG_drive_log_IAT_candidate_byte2_0.75_minus48_unverified";
+            stateBit=invalidBit=errorBit=socRaw=-1;
         }
     }
     public static IntakeVoltageCandidate decode(int function,byte[] payload){
