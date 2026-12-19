@@ -164,6 +164,6 @@ The same black background as Pure Black, with performance blue. The RPM gauge fi
 
 ### Using it on another car
 
-If you want to try it on another model, please fork this repository and carry it on from there. How the app reads vehicle signals and how to build it are covered in the [development guide](docs/build.md) (Korean).
+If you want to try it on another model, please fork this repository and carry it on from there. How the app reads vehicle signals and how to build it are covered in the [development guide](docs/build.md#english).
 
 This app is L3V3L-Z3R0's project; I only ported it to my car.
