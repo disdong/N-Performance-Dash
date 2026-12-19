@@ -1,6 +1,6 @@
 # N Performance Dash For KIA K7 Premiere
 
-[English](#english) · [한국어판 다운로드](https://github.com/L3V3L-Z3R0/N-Performance-Dash/releases/tag/v1.0.36) · [Download in English](https://github.com/L3V3L-Z3R0/N-Performance-Dash/releases/tag/v1.0.36-en)
+[English](#english) · [한국어/영어판 다운로드](https://github.com/disdong/N-Performance-Dash/releases/tag/Releases)
 
 **원 제작자는 GITHUB의 L3V3L-Z3R0 님입니다. K7 프리미어(K7PE) 2020, 3.0 GDI 차종용으로 포팅한 버전입니다** 
 **K7 프리미어(K7PE) 2020, 3.0 GDI 전용입니다.** 
