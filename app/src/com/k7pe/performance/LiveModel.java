@@ -25,7 +25,7 @@ public final class LiveModel {
     private int pedalRaw=-1,steeringRaw=-1,steeringSignedRaw=0,steeringStatusRaw=-1;
     private long pedalAt=-1,steeringAt=-1;
     private int voltageRaw=-1,voltageState=-1,voltageInvalid=-1,voltageError=-1,intakeRaw=-1,tireUnit=-1,pressureStatus=-1;
-    private Double intake,batteryCurrent;
+    private Double intake,batteryCurrent,batterySoc;
     private long voltageAt=-1,intakeAt=-1,pressureAt=-1,tireUnitAt=-1;
     private final int[] pressureRaw={-1,-1,-1,-1};
     private final Double[] thermal=new Double[3];
@@ -44,8 +44,8 @@ public final class LiveModel {
         /** Intake air candidate and its own display lease; kept out of remainingMs so the v13 lease order stays fixed. */
         public final Double intake;public final long intakeLeaseMs;
         /** Battery current shares the voltage record and its lease (index 9). */
-        public final Double batteryCurrent;
-        Snapshot(Double s,Double r,Double t,String g,String m,String text,boolean all,boolean wire,long tempAge,Double[] values,int[] raw,long[] ages,Double volts,Double[] psi,int[] slots,int vr,int vs,int vi,int ve,int ir,int unit,int ps,long va,long pa,long ia,String aux,Double ped,Double steer,int pr,int sr,int ss,int statusRaw,long pat,long sat,String driving,ChassisSnapshot chassisValue,long observedAt,long[] leases,Double air,long airLease,Double amps){intake=air;intakeLeaseMs=airLease;batteryCurrent=amps;speed=s;rpm=r;outside=t;gear=g;gearMode=m;status=text;complete=all;streamLive=wire;temperatureAgeMs=tempAge;transmission=values[0];coolant=values[1];engineOil=values[2];thermalRaw=raw.clone();thermalAgeMs=ages.clone();voltage=volts;pressures=psi.clone();pressureRaw=slots.clone();voltageRaw=vr;voltageState=vs;voltageInvalid=vi;voltageError=ve;intakeRaw=ir;tireUnit=unit;pressureStatus=ps;voltageAgeMs=va;pressureAgeMs=pa;intakeAgeMs=ia;auxiliaryStatus=aux;pedal=ped;steering=steer;pedalRaw=pr;steeringRaw=sr;steeringSignedRaw=ss;steeringStatusRaw=statusRaw;pedalAgeMs=pat;steeringAgeMs=sat;drivingStatus=driving;chassis=chassisValue;capturedNs=observedAt;remainingMs=leases.clone();}
+        public final Double batteryCurrent,batterySoc;
+        Snapshot(Double s,Double r,Double t,String g,String m,String text,boolean all,boolean wire,long tempAge,Double[] values,int[] raw,long[] ages,Double volts,Double[] psi,int[] slots,int vr,int vs,int vi,int ve,int ir,int unit,int ps,long va,long pa,long ia,String aux,Double ped,Double steer,int pr,int sr,int ss,int statusRaw,long pat,long sat,String driving,ChassisSnapshot chassisValue,long observedAt,long[] leases,Double air,long airLease,Double amps,Double soc){intake=air;intakeLeaseMs=airLease;batteryCurrent=amps;batterySoc=soc;speed=s;rpm=r;outside=t;gear=g;gearMode=m;status=text;complete=all;streamLive=wire;temperatureAgeMs=tempAge;transmission=values[0];coolant=values[1];engineOil=values[2];thermalRaw=raw.clone();thermalAgeMs=ages.clone();voltage=volts;pressures=psi.clone();pressureRaw=slots.clone();voltageRaw=vr;voltageState=vs;voltageInvalid=vi;voltageError=ve;intakeRaw=ir;tireUnit=unit;pressureStatus=ps;voltageAgeMs=va;pressureAgeMs=pa;intakeAgeMs=ia;auxiliaryStatus=aux;pedal=ped;steering=steer;pedalRaw=pr;steeringRaw=sr;steeringSignedRaw=ss;steeringStatusRaw=statusRaw;pedalAgeMs=pat;steeringAgeMs=sat;drivingStatus=driving;chassis=chassisValue;capturedNs=observedAt;remainingMs=leases.clone();}
     }
     private static boolean finite(double x){return !Double.isNaN(x)&&!Double.isInfinite(x);}
     private static boolean fresh(long at,long now){return at>=0&&now>=at&&now-at<DYNAMIC_TTL_NS;}
@@ -54,7 +54,7 @@ public final class LiveModel {
     public synchronized void speed(Double value,long at){speed=value!=null&&finite(value)&&value>=0&&value<=300?value:null;speedAt=at;}
     public synchronized void rpm(Double value,long at){rpm=value!=null&&finite(value)&&value>=0&&value<=8000?value:null;rpmAt=at;}
     public synchronized void stream(long at){if(stopped)return;stream=true;streamAt=at;}
-    public synchronized void streamClosed(){chassis=null;chassisAt=-1;for(int i=0;i<3;i++){thermal[i]=null;thermalRaw[i]=-1;thermalAt[i]=-1;}pedal=steering=null;pedalRaw=steeringRaw=steeringStatusRaw=-1;steeringSignedRaw=0;pedalAt=steeringAt=-1;voltage=null;intake=null;batteryCurrent=null;voltageRaw=voltageState=voltageInvalid=voltageError=intakeRaw=-1;voltageAt=intakeAt=pressureAt=-1;pressureStatus=-1;for(int i=0;i<4;i++)pressureRaw[i]=-1;stream=false;selector=-1;current=-1;selectorAt=-1;currentAt=-1;manualSince=-1;}
+    public synchronized void streamClosed(){chassis=null;chassisAt=-1;for(int i=0;i<3;i++){thermal[i]=null;thermalRaw[i]=-1;thermalAt[i]=-1;}pedal=steering=null;pedalRaw=steeringRaw=steeringStatusRaw=-1;steeringSignedRaw=0;pedalAt=steeringAt=-1;voltage=null;intake=null;batteryCurrent=null;batterySoc=null;voltageRaw=voltageState=voltageInvalid=voltageError=intakeRaw=-1;voltageAt=intakeAt=pressureAt=-1;pressureStatus=-1;for(int i=0;i<4;i++)pressureRaw[i]=-1;stream=false;selector=-1;current=-1;selectorAt=-1;currentAt=-1;manualSince=-1;}
     public synchronized void selector(int value,long at){
         if(stopped)return;
         if(value==12&&selector!=12)manualSince=at;
@@ -81,6 +81,8 @@ public final class LiveModel {
         // State1 was observed with valid real values. Nonzero invalid/error and unknown boundaries are hidden conservatively.
         voltage=!c.boundaryValue&&c.invalidBit==0&&c.errorBit==0?c.candidate:null;
         batteryCurrent=voltage==null?null:c.currentA;
+        // BAT11 SOC byte: matched the head unit's getBatSoc 86..89 % for the whole YG drive log.
+        batterySoc=voltage==null||c.socRaw<0||c.socRaw>100?null:Double.valueOf(c.socRaw);
     }
     public synchronized void pressure(PressureCandidate c,long at){if(stopped||c==null)return;System.arraycopy(c.slots,0,pressureRaw,0,4);pressureStatus=c.header1;pressureAt=at;}
     public synchronized void chassis(Esp12Candidate c,long at){if(stopped||c==null)return;chassis=c;chassisAt=at;}
@@ -127,6 +129,6 @@ public final class LiveModel {
             volts==null?0:Math.min(wireLease,remaining(voltageAt,now)),unitGood?Math.min(wireLease,Math.min(remaining(pressureAt,now),remaining(tireUnitAt,now))):0,
             ped==null?0:Math.min(wireLease,remaining(pedalAt,now)),steer==null?0:Math.min(wireLease,remaining(steeringAt,now)),Math.min(wireLease,remaining(chassisAt,now))};
         Double air=wire&&fresh(intakeAt,now)?intake:null;
-        return new Snapshot(s,r,t,g,mode,status,complete,wire,age(temperatureAt,now),values,thermalRaw,ages,volts,psi,pressureRaw,voltageRaw,voltageState,voltageInvalid,voltageError,intakeRaw,tireUnit,pressureStatus,age(voltageAt,now),age(pressureAt,now),age(intakeAt,now),aux,ped,steer,pedalRaw,steeringRaw,steeringSignedRaw,steeringStatusRaw,age(pedalAt,now),age(steeringAt,now),driving,new ChassisSnapshot(chassis,age(chassisAt,now),wire&&fresh(chassisAt,now)),now,leases,air,air==null?0:Math.min(wireLease,remaining(intakeAt,now)),volts==null?null:batteryCurrent);
+        return new Snapshot(s,r,t,g,mode,status,complete,wire,age(temperatureAt,now),values,thermalRaw,ages,volts,psi,pressureRaw,voltageRaw,voltageState,voltageInvalid,voltageError,intakeRaw,tireUnit,pressureStatus,age(voltageAt,now),age(pressureAt,now),age(intakeAt,now),aux,ped,steer,pedalRaw,steeringRaw,steeringSignedRaw,steeringStatusRaw,age(pedalAt,now),age(steeringAt,now),driving,new ChassisSnapshot(chassis,age(chassisAt,now),wire&&fresh(chassisAt,now)),now,leases,air,air==null?0:Math.min(wireLease,remaining(intakeAt,now)),volts==null?null:batteryCurrent,volts==null?null:batterySoc);
     }
 }

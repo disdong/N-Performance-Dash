@@ -45,13 +45,13 @@ const live = window.K7PELive;
 const intake = () => nodes.get("useIntake").textContent;
 assert.equal(intake(), "—");
 
-// v13 packet: 42 data fields (40 = intake, 41 = battery current), 16 leases (15 = intake).
-function packet(epoch, intakeValue, intakeLease, leaseCount = 16, current = null) {
-  const d = new Array(42).fill(null);
+// v13 packet: 43 data fields (40 = intake, 41 = battery current, 42 = battery SOC), 16 leases (15 = intake).
+function packet(epoch, intakeValue, intakeLease, leaseCount = 16, current = null, soc = null, voltageLease = 1200) {
+  const d = new Array(43).fill(null);
   d[0] = 42; d[1] = 900; d[7] = "P"; d[8] = "자동"; d[13] = 0; d[37] = true; d[38] = "COMFORT"; d[39] = true;
-  d[6] = 14.4; d[40] = intakeValue; d[41] = current;
+  d[6] = 14.4; d[40] = intakeValue; d[41] = current; d[42] = soc;
   const l = new Array(leaseCount).fill(1200);
-  l[14] = 1800;
+  l[14] = 1800; l[9] = voltageLease;
   if (leaseCount > 15) l[15] = intakeLease;
   return {v: 13, e: epoch, t: Date.now(), d, l};
 }
@@ -77,6 +77,22 @@ assert.equal(live.render(packet(1, 31, 1200, 16, -3.24)), true);
 assert.equal(amps(), "−3.2");
 assert.equal(live.render(packet(1, 31, 1200, 16, null)), true);
 assert.equal(amps(), "—");
+// Battery SOC after the current, whole percent; it shares the voltage lease.
+const soc = () => nodes.get("batterySoc").textContent;
+assert.equal(soc(), "—");
+assert.equal(live.render(packet(1, 31, 1200, 16, 7.06, 87)), true);
+assert.equal(soc(), "87");
+assert.equal(live.render(packet(1, 31, 1200, 16, 7.06, 140)), true);
+assert.equal(soc(), "—");
+assert.equal(live.render(packet(1, 31, 1200, 16, 7.06, 87, 0)), true);
+assert.equal(soc(), "—");
+assert.equal(nodes.get("voltage").textContent, "—");
+// Old 42-field packets are rejected.
+const short = packet(1, 31, 1200); short.d.pop();
+assert.equal(live.render(short), false);
+// The header clock replaces the drive mode text: 24-hour HH:MM from the head unit clock.
+assert.match(nodes.get("clock").textContent, /^([01][0-9]|2[0-3]):[0-5][0-9]$/);
+assert.ok(/id="driveModeLabel"[^>]*display="none"/.test(html), "drive mode text hidden in the header");
 // COMFORT is shown in capitals like SPORT.
 assert.equal(nodes.get("useSteeringMode").textContent, "COMFORT");
 // Old 15-lease packets are rejected.

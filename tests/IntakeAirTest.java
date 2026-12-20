@@ -29,8 +29,13 @@ public final class IntakeAirTest {
         ck(Math.abs(v.candidate-14.396)<1e-4,"voltage unchanged");
         m.auxiliary(v,ms(1600));
         ck(m.snapshot(ms(1600)).batteryCurrent==6.49,"current shown with voltage");
+        ck(m.snapshot(ms(1600)).batterySoc==88.0,"battery SOC byte 2 shown with voltage");
+        bat[2]=(byte)0xff;m.auxiliary(IntakeVoltageCandidate.decode(0x07,bat),ms(1600));
+        ck(m.snapshot(ms(1600)).batterySoc==null&&m.snapshot(ms(1600)).voltage!=null,"SOC over 100 hidden, voltage kept");
+        bat[2]=88;
         bat[6]=(byte)0xe4;m.auxiliary(IntakeVoltageCandidate.decode(0x07,bat),ms(1600));
         ck(m.snapshot(ms(1600)).batteryCurrent==null,"invalid sensor hides current too");
+        ck(m.snapshot(ms(1600)).batterySoc==null,"invalid sensor hides SOC too");
         m.streamClosed();
         ck(m.snapshot(ms(1600)).intake==null,"closed stream clears intake");
         System.out.println("INTAKE_AIR_CHECKS="+checks);
