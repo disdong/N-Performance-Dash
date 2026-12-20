@@ -67,7 +67,7 @@ final class LiveClient implements Runnable,BinderAccess.Sink {
     public void run(){
         VerifiedGearConsumer gear=null;
         try{
-            log=new LiveLog(context);Profile profile=new Profile();JSONObject framework=profile.verifyFramework();JSONObject start=obj();put(start,"version","1.0.36-yg.4");put(start,"uid",android.os.Process.myUid());put(start,"package",context.getPackageName());put(start,"build_matches",profile.matches);put(start,"framework",framework);record("start",start);
+            log=new LiveLog(context);Profile profile=new Profile();JSONObject framework=profile.verifyFramework();JSONObject start=obj();put(start,"version","1.0.44");put(start,"uid",android.os.Process.myUid());put(start,"package",context.getPackageName());put(start,"build_matches",profile.matches);put(start,"framework",framework);record("start",start);
             if(!profile.matches||!framework.optBoolean("ok")){model.phase("현재 차량 소프트웨어 확인 필요");return;}
             if(!active.get())return;
             Map<String,Object> config=OemFeatureReadPlan.read(true,profile.ygpe());boolean canMatched=CanProfile.matches(context,config);boolean gearAllowed=canMatched||profile.ygpe();JSONObject observed=new JSONObject(config);put(observed,"verified_gear_profile",canMatched);put(observed,"ygpe_unverified_can_profile_allowed",gearAllowed&&!canMatched);record("configuration",observed);

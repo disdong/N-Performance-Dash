@@ -21,7 +21,7 @@
 
 준비사항 : NEMESIS 1.17.4(필수) 
 
-| 항목 | 1.0.43 빌드 기준 |
+| 항목 | 1.0.44 빌드 기준 |
 | --- | --- |
 | 차량 | 2020 K7 프리미어 3.0 GDI, 8단 자동 |
 | 순정 내비게이션 | 한국형 Gen5W, 품번 `96560G8JA0` |
@@ -42,7 +42,7 @@ adb install -r app/N-Performance-Dash.apk
 
 - **기어**는 실제 단수가 들어오면 ECO와 COMFORT에서 D1–D8, SPORT에서 S1–S8로 표시합니다. 수동 모드에서는 숫자만 표시합니다. D만 보인다면 아직 유효한 단수 값이 들어오지 않은 상태입니다.
 - **RPM** 아래 표시등은 회전수가 올라가면서 하나씩 켜집니다. 4,500 rpm부터 색이 바뀌고 6,000 rpm에서 빨간색으로, 6,200 rpm부터는 SHIFT가 깜빡입니다.
-- **온도와 전압**은 외기온, 변속기 오일, 냉각수, 엔진오일, 배터리 전압, 배터리 충전전류, 흡기온도를 볼 수 있습니다. 두 오일 온도는 단위와 정확도를 더 확인해야 해서 참고용으로 봐주세요.
+- **온도와 전압**은 외기온, 변속기 오일, 냉각수, 엔진오일, 배터리 전압, 배터리 충전전류, 배터리 충전 상태(%), 흡기온도를 볼 수 있습니다. 상단 바 오른쪽에는 현재 시각(24시간제)이 나옵니다. 두 오일 온도는 단위와 정확도를 더 확인해야 해서 참고용으로 봐주세요.
 - **THROTTLE**은 가속 페달을 밟은 정도입니다. **BRAKE**는 압력(bar)이고, 막대가 가득 차는 기준은 설정에서 바꿀 수 있습니다. 기본값은 164 bar입니다. 압력이 1 bar 이상이면 화면 속 차의 브레이크등이 켜집니다.
 - **G 미터**에는 앞뒤와 좌우 가속도가 표시됩니다. 오른쪽에는 핸들을 돌리는 방향에 따라 휘는 가이드와 네 바퀴의 공기압(psi)이 나옵니다. 조향 가이드, G 값, 제동 압력은 참고용입니다.
 
@@ -127,7 +127,7 @@ Open **N Performance Dash** from the app list. Public builds can be installed ov
 
 - **Gear** shows D1–D8 in ECO and COMFORT and S1–S8 in SPORT once the actual gear is reported. In manual mode it shows only the number. If you only see D, a valid gear value has not arrived yet.
 - The lights under **RPM** come on one by one as engine speed rises. They change color from 4,500 rpm, turn red at 6,000 rpm, and SHIFT flashes from 6,200 rpm.
-- **Temperatures and voltage** cover outside air, transmission oil, coolant, engine oil, battery voltage, battery charging current and intake air temperature. Treat the two oil temperatures as a guide only, because their units and accuracy still need checking.
+- **Temperatures and voltage** cover outside air, transmission oil, coolant, engine oil, battery voltage, battery charging current, battery state of charge (%) and intake air temperature. The current time (24-hour) is shown on the right of the header. Treat the two oil temperatures as a guide only, because their units and accuracy still need checking.
 - **THROTTLE** is how far the accelerator pedal is pressed. **BRAKE** is pressure in bar; the value at which the bar fills up can be changed in Settings. The default is 164 bar. At 1 bar or more, the brake lights on the on-screen car come on.
 - The **G meter** shows longitudinal and lateral acceleration. On the right, a guide bends with the steering direction, and the pressure of all four tires (psi) is shown. The steering guide, G values and brake pressure are for reference only.
 

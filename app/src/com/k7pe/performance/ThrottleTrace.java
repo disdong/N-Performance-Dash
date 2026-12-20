@@ -114,7 +114,7 @@ final class ThrottleTrace {
                 long total=0;File[] all=context.getFilesDir().listFiles();if(all!=null)for(File f:all)if(f.getName().matches("throttle-trace-[a-f0-9-]{36}\\.jsonl")){if(!regular(f,context.getFilesDir()))throw new IOException("trace_source_not_regular");total+=f.length();}
                 if(total>TOTAL_LIMIT-FILE_LIMIT)throw new IOException("trace_total_budget");
                 rawOut=new FileOutputStream(file);out=new BufferedOutputStream(rawOut,32768);
-                write(out,"throttle_trace_start",ModeTrace.info("version","1.0.36-yg.4","capture_kind","throttle_candidate","wall_start_ms",wall,"start_ns",start,"capture_start_ns",start,"requested_seconds",SECONDS,"queue_capacity",QUEUE_CAPACITY,"file_limit",FILE_LIMIT,"total_limit",TOTAL_LIMIT,
+                write(out,"throttle_trace_start",ModeTrace.info("version","1.0.44","capture_kind","throttle_candidate","wall_start_ms",wall,"start_ns",start,"capture_start_ns",start,"requested_seconds",SECONDS,"queue_capacity",QUEUE_CAPACITY,"file_limit",FILE_LIMIT,"total_limit",TOTAL_LIMIT,
                     "profile_gate","caller_verified_V039_3_0_LPI_framework_and_CanProfile","additional_subscriptions",0,"additional_ECU_requests",0,"SPORT_preference_changed",false,"capture_requires_foreground_reader",true,
                     "candidate_contract","complete classic outer0b/8e/type1/8bc7, inner73 length8, payload5", "candidate_formula","float32(raw5*0.4694836d-15.0234742d)","pedal_raw_offset",6,"product_actual_throttle_connected",false,"physical_mapping_verified",false,"units_verified",false,"invalid_flags_known",false,"sensor_freshness_proven",false),start,0,false);
                 long flushed=start;

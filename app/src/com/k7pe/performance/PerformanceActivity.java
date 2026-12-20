@@ -66,7 +66,7 @@ public final class PerformanceActivity extends Activity {
     @Override public void onWindowFocusChanged(boolean hasFocus){super.onWindowFocusChanged(hasFocus);UiForeground.focus(this,hasFocus);if(hasFocus)enterFullscreen();uiDiagnostic(hasFocus?"ui_focused":"ui_focus_lost");}
     private void uiDiagnostic(final String type){
         final JSONObject data=new JSONObject();try{Intent intent=getIntent();String request=intent==null?null:intent.getStringExtra(AutoSportService.REQUEST);
-            data.put("pid",ModeTrace.pid());data.put("observed_ns",SystemClock.elapsedRealtimeNanos());data.put("UI_visible",visible);data.put("ui_session",uiSession);data.put("version","1.0.36-yg.4");
+            data.put("pid",ModeTrace.pid());data.put("observed_ns",SystemClock.elapsedRealtimeNanos());data.put("UI_visible",visible);data.put("ui_session",uiSession);data.put("version","1.0.44");
             if(viewport!=null){data.put("viewport_x",viewportOrigin[0]);data.put("viewport_y",viewportOrigin[1]);data.put("viewport_width",viewport.getWidth());data.put("viewport_height",viewport.getHeight());
                 data.put("visible_frame_left",visibleFrame.left);data.put("visible_frame_top",visibleFrame.top);data.put("visible_frame_right",visibleFrame.right);data.put("visible_frame_bottom",visibleFrame.bottom);
                 if(screen!=null&&screen.getLayoutParams() instanceof FrameLayout.LayoutParams){FrameLayout.LayoutParams p=(FrameLayout.LayoutParams)screen.getLayoutParams();data.put("content_left_margin",p.leftMargin);data.put("content_top_margin",p.topMargin);data.put("content_right_margin",p.rightMargin);data.put("content_bottom_margin",p.bottomMargin);}}
@@ -173,7 +173,7 @@ public final class PerformanceActivity extends Activity {
         }catch(Exception error){state="invalid_reply";}
         if("late_reply".equals(reason))state="late_reply";
         final JSONObject info=new JSONObject();try{
-            info.put("version","1.0.36-yg.4");info.put("ui_session",uiSession);info.put("epoch",sample.epoch);info.put("sample_id",sample.id);info.put("observed_ns",sample.at);
+            info.put("version","1.0.44");info.put("ui_session",uiSession);info.put("epoch",sample.epoch);info.put("sample_id",sample.id);info.put("observed_ns",sample.at);
             info.put("UI_visible",visible);info.put("window_focus_at_submit",sample.windowFocus);info.put("window_focus_at_reply",hasWindowFocus());info.put("window_ms",sample.windowNs/1000000.0);info.put("ui_ticks",sample.ticks);info.put("native_draw_callbacks",sample.draws);
             info.put("max_tick_gap_ms",sample.maxTickGapNs/1000000.0);info.put("max_draw_callback_gap_ms",sample.maxDrawGapNs/1000000.0);info.put("max_main_queue_late_ms",sample.maxQueueLateNs/1000000.0);
             info.put("max_main_work_ms",Math.max(sample.previousMaxWorkNs,Math.max(0,sample.mainWorkNs))/1000000.0);
