@@ -2,8 +2,9 @@
 
 [English](#english) · [한국어/영어판 다운로드](https://github.com/disdong/N-Performance-Dash/releases/latest)
 
-**원 제작자는 GITHUB의 L3V3L-Z3R0 님입니다. K7 프리미어(K7PE) 2020, 3.0 GDI 차종용으로 포팅한 버전입니다** 
-**K7 프리미어(K7PE) 2020, 3.0 GDI 전용입니다.** 
+**원 제작자는 GITHUB의 L3V3L-Z3R0 님입니다.**
+**K7 프리미어(K7PE) 2020, 3.0 GDI 차종 전용으로 포팅한 버전입니다** 
+
 
 제가 타는 2020년식 K7 프리미어 3.0 GDI의 한국형 GEN5W 네비게이션 시스템에 맞춰 만들었습니다.(해외 판매명은 CADENZA)
 
