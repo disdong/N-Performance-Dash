@@ -1,6 +1,6 @@
 # N Performance Dash For KIA K7 Premiere
 
-[English](#english) · [한국어/영어판 다운로드](https://github.com/disdong/N-Performance-Dash/releases/tag/Releases)
+[English](#english) · [한국어/영어판 다운로드](https://github.com/disdong/N-Performance-Dash/releases/latest)
 
 **원 제작자는 GITHUB의 L3V3L-Z3R0 님입니다. K7 프리미어(K7PE) 2020, 3.0 GDI 차종용으로 포팅한 버전입니다** 
 **K7 프리미어(K7PE) 2020, 3.0 GDI 전용입니다.** 
@@ -10,6 +10,8 @@
 순정 내비 화면을 보조 계기판으로 쓸 수 있게 만든 앱입니다. 기어를 D에 두고 달려도 지금 몇 단이 물려 있는지 볼 수 있고, 냉각수와 엔진오일, 변속기 오일 온도를 한눈에 비교할 수 있습니다. 차를 SPORT 모드로 바꾸면 이 화면이 자동으로 열립니다.
 
 **기존에 있던 N 액티브 사운드 스튜디오(N ASS)를 삭제하고, 흡기온도 모니터를 추가하였습니다.**
+
+**1.0.44부터 상단 바에 배터리 충전 상태(%)와 시계(24시간제)가 표시됩니다.** 시계는 상단의 주행모드 글자 자리에 들어가고, 주행모드는 아래 스티어링 휠 칸에서 계속 볼 수 있습니다.
 
 
 
@@ -87,7 +89,7 @@ adb install -r app/N-Performance-Dash.apk
 
 ## English
 
-[Download (Korean and English builds)](https://github.com/disdong/N-Performance-Dash/releases/tag/Releases)
+[Download (Korean and English builds)](https://github.com/disdong/N-Performance-Dash/releases/latest)
 
 **The original app is by [L3V3L-Z3R0](https://github.com/L3V3L-Z3R0) on GitHub. This is a port for the Kia K7 Premier (K7PE) 2020, 3.0 GDI.**
 **It works only on the K7 Premier (K7PE) 2020, 3.0 GDI.**
@@ -98,6 +100,8 @@ The app turns the factory navigation screen into a second instrument cluster. Yo
 
 **The original N Active Sound Studio (N ASS) panel has been removed and replaced with an intake air temperature monitor.**
 
+**From 1.0.44 the header shows the battery state of charge (%) and a 24-hour clock.** The clock takes the place of the drive mode text in the header; the drive mode is still shown in the steering wheel panel.
+
 [Installation](#installation) · [Themes](#themes) · [Using it on another car](#using-it-on-another-car)
 
 ### Installation
@@ -106,7 +110,7 @@ Even on the same model, the app may not be able to read vehicle data if the head
 
 Requirement: NEMESIS 1.17.4 (required)
 
-| Item | As of build 1.0.43 |
+| Item | As of build 1.0.44 |
 | --- | --- |
 | Car | 2020 K7 Premier 3.0 GDI, 8-speed automatic |
 | Factory navigation | Korean Gen5W, part number `96560G8JA0` |
